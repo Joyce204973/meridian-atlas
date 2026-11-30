@@ -1,4 +1,5 @@
 ---
+import InkBand from "../components/InkBand.astro";
 import Base from "../layouts/Base.astro";
 import { QUIZ_STATEMENTS } from "../data/quiz-statements";
 import { PHASES, PHASE_ORDER } from "../data/archetypes";
@@ -15,6 +16,7 @@ const SCALE = [
   title="Find Your TCM Archetype"
   description="A self-assessment based on Five-Phase theory — answer 30 short statements to find which of the five TCM archetypes organizes how you move through the world."
 >
+  <InkBand />
   <div class="quiz-page">
     <section class="intro" id="quiz-intro">
       <p class="tag">Self-Assessment</p>

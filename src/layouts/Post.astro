@@ -28,6 +28,12 @@ const formattedDate = pubDate.toLocaleDateString("en-US", {
       <p class="meta">{formattedDate}{readingTime && <> &middot; {readingTime}</>}</p>
     </header>
 
+    {!heroImage && (
+      <figure class="painting">
+        <img src={`/images/posts/${post.id}.webp`} alt="" width="1200" height="750" loading="eager" onerror="this.parentElement.remove()" />
+      </figure>
+    )}
+
     {heroImage && (
       <figure class="hero">
         <Image src={heroImage} alt={heroAlt ?? ""} widths={[640, 1200, 1600]} sizes="100vw" />
@@ -64,6 +70,15 @@ const formattedDate = pubDate.toLocaleDateString("en-US", {
   }
   .post-header h1 {
     margin: 0.5rem 0;
+  }
+  .painting {
+    margin: 0 auto var(--space-lg);
+    max-width: 30rem;
+  }
+  .painting img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .hero {
     margin: 0 auto var(--space-lg);

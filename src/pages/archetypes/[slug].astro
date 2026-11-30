@@ -1,4 +1,5 @@
 ---
+import InkBand from "../../components/InkBand.astro";
 import Base from "../../layouts/Base.astro";
 import Prose from "../../components/Prose.astro";
 import { PHASES, PHASE_ORDER } from "../../data/archetypes";
@@ -14,6 +15,7 @@ const { phase } = Astro.props;
   title={`${phase.phaseName} — ${phase.archetype}`}
   description={phase.teaser}
 >
+  <InkBand />
   <article class="archetype-detail">
     <header class="detail-header">
       <p class="tag">{phase.season} &middot; Governed by the {phase.organ} &middot; Five-Phase Theory</p>
