@@ -31,16 +31,18 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
           height="140"
           class="hero-mark"
         />
-        <h1>{HERO_HEADLINE}</h1>
-        <p class="kicker">{HERO_KICKER}</p>
-        <p class="subject">
-          <span class="subject-big">Wellness trends</span>
-          <span class="subject-and">and</span>
-          <span class="subject-big">everyday health problems</span>
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="/blog">Start reading</a>
-          <a class="button-outline" href="/about">About Joyce</a>
+        <div class="hero-text">
+          <h1>{HERO_HEADLINE}</h1>
+          <p class="kicker">{HERO_KICKER}</p>
+          <p class="subject">
+            <span class="subject-big">Wellness trends</span>
+            <span class="subject-and">and</span>
+            <span class="subject-big">everyday health problems</span>
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="/blog">Start reading</a>
+            <a class="button-outline" href="/about">About Joyce</a>
+          </div>
         </div>
       </div>
     </div>
@@ -191,17 +193,25 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
   .band-right { right: 0; }
   .hero-copy {
     position: relative;
-    text-align: center;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+    max-width: 56rem;
+    margin: 0 auto;
+    text-align: left;
     padding: calc(var(--band) + var(--space-lg)) calc(var(--band) + var(--space-lg));
   }
   .hero-mark {
     display: block;
     width: 8.5rem;
     height: 8.5rem;
-    margin: 0 auto var(--space-sm);
+    margin: 0;
   }
   .hero h1 {
     margin: 0;
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+    white-space: nowrap;
     color: var(--text-strong);
   }
   .kicker {
@@ -231,7 +241,6 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
     display: flex;
     gap: var(--space-sm);
     flex-wrap: wrap;
-    justify-content: center;
   }
   .button-outline {
     font-family: var(--font-body);
@@ -489,6 +498,9 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
   @media (max-width: 900px) {
     .frame { --band: 2.75rem; border-width: 2px; }
     .hero-copy { padding: calc(var(--band) + var(--space-sm)) calc(var(--band) * 0.5 + var(--space-sm)); }
+    .hero h1 { white-space: normal; }
+    .hero-copy { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .hero-actions { justify-content: center; }
     .hero-mark { width: 6.5rem; height: 6.5rem; }
     .flow {
       grid-template-columns: 1fr;
