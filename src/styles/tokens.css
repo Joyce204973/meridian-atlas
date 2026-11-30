@@ -4,27 +4,31 @@
    if a value isn't here, it probably shouldn't exist. */
 
 :root {
-  /* ---- Color ---- */
-  --herbal-green: #2F5D50;   /* primary: nav, headings, buttons */
-  --jade: #4A7C6B;           /* hover, links, secondary accents */
-  --soft-jade: #7FAE9F;      /* borders, washes — never carries text */
-  --earth-gold: #C6A27E;     /* hairline accents only */
-  --jade-wash: #E3E7DD;      /* Soft Jade at 16% over Rice Paper: the only tint used */
-  --rice-paper: #F5F1E8;     /* page background */
-  --warm-white: #FAFAF6;     /* alternating sections */
-  --charcoal: #2C2C2C;       /* headings, high-emphasis text */
-  --body-gray: #4A4A4A;      /* body copy */
-  --light-gray: #7A7A7A;     /* metadata, captions, reading time */
+  /* ---- Color ---- (brand v2: jade, wine, blush, deep brown; palette from tile 77) ---- */
+  --herbal-green: #2F5D4A;   /* deep jade: nav, headings, buttons, small text */
+  --jade: #3F7A5F;           /* logo jade: hover, links, accents */
+  --soft-jade: #A8C096;      /* sage: borders and washes, never carries text */
+  --wine: #7E4C3C;           /* wine: hairlines, hover, vine */
+  --earth-gold: var(--wine); /* legacy name kept so existing rules pick up wine */
+  --rose: #D98A86;           /* dusty rose: logo pink half, accents on dark */
+  --rose-deep: #A9555B;      /* rose for small text on blush */
+  --jade-wash: #E7EEE4;      /* pale sage wash: alternating panels */
+  --rice-paper: #FBF0EE;     /* blush white: page background */
+  --warm-white: #FFF9F7;     /* lightest surface */
+  --charcoal: #2F0E05;       /* deep brown: headings, high-emphasis text */
+  --body-gray: #4A2A22;      /* brown: body copy */
+  --light-gray: #7A5F58;     /* muted brown: metadata, captions */
+  --taupe: #A79483;          /* quiet dividers and captions on dark */
 
   /* semantic aliases — prefer these in components */
   --bg: var(--rice-paper);
-  --bg-alt: var(--jade-wash);   /* alternating panels: soft jade wash, never white */
+  --bg-alt: var(--jade-wash);
   --text: var(--body-gray);
   --text-strong: var(--charcoal);
   --text-muted: var(--light-gray);
   --accent: var(--herbal-green);
-  --accent-hover: var(--jade);
-  --rule: rgba(127, 174, 159, 0.35);
+  --accent-hover: var(--wine);
+  --rule: rgba(126, 76, 60, 0.22);
 
   /* ---- Type ---- */
   --font-display: "Cormorant Garamond Variable", "Cormorant Garamond",
@@ -113,7 +117,7 @@ nav a {
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.35;
   color: var(--herbal-green);
-  border-top: 1px solid var(--earth-gold);
+  border-top: 1px solid var(--wine);
   padding-block-start: var(--space-sm);
   margin-block: var(--space-lg);
   max-width: 24ch;
