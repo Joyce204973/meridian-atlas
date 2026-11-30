@@ -23,10 +23,6 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
       <div class="band band-bottom" aria-hidden="true"></div>
       <div class="band band-left" aria-hidden="true"></div>
       <div class="band band-right" aria-hidden="true"></div>
-      <img class="corner corner-tl" src="/images/brand/vine-corner.svg" alt="" aria-hidden="true" />
-      <img class="corner corner-tr" src="/images/brand/vine-corner.svg" alt="" aria-hidden="true" />
-      <img class="corner corner-bl" src="/images/brand/vine-corner.svg" alt="" aria-hidden="true" />
-      <img class="corner corner-br" src="/images/brand/vine-corner.svg" alt="" aria-hidden="true" />
       <div class="hero-copy">
         <img
           src="/images/brand/mark.svg"
@@ -158,20 +154,21 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
     padding: var(--space-md) var(--space-sm);
   }
   .frame {
-    --band: 7rem;
+    --band: 4.25rem;
     position: relative;
     max-width: 72rem;
     margin: 0 auto;
-    border: 8px solid var(--soft-jade);
+    border: 2px solid var(--soft-jade);
     background: var(--bg);
   }
   .band {
     position: absolute;
+    opacity: 0.8;
     background-repeat: repeat;
   }
   .band-top, .band-bottom {
-    left: var(--band);
-    right: var(--band);
+    left: 0;
+    right: 0;
     height: var(--band);
     background-image: url("/images/brand/vine-band-h.svg");
     background-size: auto var(--band);
@@ -191,19 +188,10 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
   }
   .band-left { left: 0; transform: scaleX(-1); }
   .band-right { right: 0; }
-  .corner {
-    position: absolute;
-    width: var(--band);
-    height: var(--band);
-  }
-  .corner-tl { top: 0; left: 0; }
-  .corner-tr { top: 0; right: 0; }
-  .corner-bl { bottom: 0; left: 0; }
-  .corner-br { bottom: 0; right: 0; }
   .hero-copy {
     position: relative;
     text-align: center;
-    padding: calc(var(--band) + var(--space-md)) calc(var(--band) + var(--space-md));
+    padding: calc(var(--band) + var(--space-lg)) calc(var(--band) + var(--space-lg));
   }
   .hero-mark {
     display: block;
@@ -488,7 +476,7 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
   }
 
   @media (max-width: 900px) {
-    .frame { --band: 3.75rem; border-width: 5px; }
+    .frame { --band: 2.75rem; border-width: 2px; }
     .hero-copy { padding: calc(var(--band) + var(--space-sm)) calc(var(--band) * 0.5 + var(--space-sm)); }
     .hero-mark { width: 6.5rem; height: 6.5rem; }
     .flow {
