@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
-import { HERO_HEADLINE, HERO_KICKER, SERIES } from "../consts";
+import { SITE_TAGLINE, HERO_HEADLINE, SERIES } from "../consts";
 import { withReadingTime } from "../lib/with-reading-time";
 
 const allPosts = await getCollection("posts", ({ data }) =>
@@ -16,33 +16,27 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
 ---
 
 <Base>
-  <!-- Landing hero: vine border frame (landing page only) -->
+  <!-- Top of the page only: deep green, like the first slide -->
   <section class="hero">
-    <div class="frame">
-      <div class="band band-top" aria-hidden="true"></div>
-      <div class="band band-bottom" aria-hidden="true"></div>
-      <div class="band band-left" aria-hidden="true"></div>
-      <div class="band band-right" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <img
+        src="/images/globe-mark.png"
+        alt="The Meridian Atlas mark: a globe traced with meridian lines"
+        width="220"
+        height="220"
+        class="hero-mark"
+      />
       <div class="hero-copy">
-        <img
-          src="/images/brand/mark.svg"
-          alt="The Meridian Atlas mark: a yin-yang in jade and white"
-          width="140"
-          height="140"
-          class="hero-mark"
-        />
-        <div class="hero-text">
-          <h1>{HERO_HEADLINE}</h1>
-          <p class="kicker">{HERO_KICKER}</p>
-          <p class="subject">
-            <span class="subject-big">Wellness trends</span>
-            <span class="subject-and">and</span>
-            <span class="subject-big">everyday health problems</span>
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="/blog">Start reading</a>
-            <a class="button-outline" href="/about">About Joyce</a>
-          </div>
+        <p class="eyebrow">The Meridian Atlas &middot; {SITE_TAGLINE}</p>
+        <h1>{HERO_HEADLINE}</h1>
+        <p class="subject">
+          <span class="subject-big">Wellness trends</span>
+          <span class="subject-and">and</span>
+          <span class="subject-big">everyday health problems</span>
+        </p>
+        <div class="hero-actions">
+          <a class="button button--light" href="/blog">Start reading</a>
+          <a class="button-outline" href="/about">About Joyce</a>
         </div>
       </div>
     </div>
@@ -151,89 +145,57 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
 </Base>
 
 <style>
-  /* ---------- Hero: blush ground inside a vine border ---------- */
+  /* ---------- Hero (the only green block, as on the first slide) ---------- */
   .hero {
-    background: var(--bg);
-    padding: var(--space-md) var(--space-sm);
+    background: var(--herbal-green);
+    color: var(--rice-paper);
   }
-  .frame {
-    --band: 4.25rem;
-    position: relative;
+  .hero-inner {
     max-width: 72rem;
     margin: 0 auto;
-    border: 2px solid var(--soft-jade);
-    background: var(--bg);
-  }
-  .band {
-    position: absolute;
-    opacity: 0.8;
-    background-repeat: repeat;
-  }
-  .band-top, .band-bottom {
-    left: 0;
-    right: 0;
-    height: var(--band);
-    background-image: url("/images/brand/vine-band-h.svg");
-    background-size: auto var(--band);
-    background-repeat: repeat-x;
-    background-position: center;
-  }
-  .band-top { top: 0; }
-  .band-bottom { bottom: 0; transform: scaleY(-1); }
-  .band-left, .band-right {
-    top: var(--band);
-    bottom: var(--band);
-    width: var(--band);
-    background-image: url("/images/brand/vine-band-v.svg");
-    background-size: var(--band) auto;
-    background-repeat: repeat-y;
-    background-position: center;
-  }
-  .band-left { left: 0; transform: scaleX(-1); }
-  .band-right { right: 0; }
-  .hero-copy {
-    position: relative;
+    padding: var(--space-xl) var(--space-md);
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--space-lg);
     align-items: center;
-    max-width: 56rem;
-    margin: 0 auto;
-    text-align: left;
-    padding: calc(var(--band) + var(--space-lg)) calc(var(--band) + var(--space-lg));
   }
   .hero-mark {
     display: block;
-    width: 8.5rem;
-    height: 8.5rem;
-    margin: 0;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 50%;
   }
-  .hero h1 {
-    margin: 0;
-    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
-    white-space: nowrap;
-    color: var(--text-strong);
-  }
-  .kicker {
+  .eyebrow {
     font-size: var(--fs-label);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.22em;
-    color: var(--rose-deep);
-    margin: var(--space-xs) 0 var(--space-md);
+    letter-spacing: var(--ls-label);
+    color: var(--earth-gold);
+    margin: 0 0 var(--space-sm);
+  }
+  .hero h1 {
+    color: var(--rice-paper);
+    margin: 0 0 var(--space-sm);
+  }
+  .subject-lead {
+    font-size: var(--fs-lede);
+    font-weight: 300;
+    color: var(--rice-paper);
+    opacity: 0.9;
+    margin: 0 0 0.25rem;
   }
   .subject {
     font-family: var(--font-display);
     font-style: italic;
-    color: var(--wine);
+    color: var(--earth-gold);
     margin: 0 0 var(--space-md);
     line-height: 1.25;
   }
   .subject-big {
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
   }
   .subject-and {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     margin-inline: 0.3em;
     opacity: 0.9;
   }
@@ -248,15 +210,15 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
     font-size: var(--fs-label);
     text-transform: uppercase;
     letter-spacing: var(--ls-label);
-    color: var(--herbal-green);
-    border: 1px solid var(--herbal-green);
+    color: var(--rice-paper);
+    border: 1px solid var(--rice-paper);
     padding: 0.85em 1.6em;
     border-radius: var(--radius);
     text-decoration: none;
   }
   .button-outline:hover {
-    background: var(--herbal-green);
-    color: var(--rice-paper);
+    background: var(--rice-paper);
+    color: var(--herbal-green);
   }
 
   /* ---------- Explainer: three clusters, left to right ---------- */
@@ -355,7 +317,7 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
   }
   .atlas-line strong {
     font-weight: 700;
-    color: var(--rose);
+    color: var(--earth-gold);
   }
 
   /* ---------- Recent ---------- */
@@ -399,7 +361,7 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
   }
   .series-card:hover {
     border-color: var(--jade);
-    box-shadow: 0 6px 18px rgba(47, 14, 5, 0.1);
+    box-shadow: 0 6px 18px rgba(47, 93, 80, 0.12);
   }
   .series-card .strip {
     display: block;
@@ -496,12 +458,14 @@ const countBySeries = (slug: string) => allPosts.filter((p) => p.data.series ===
   }
 
   @media (max-width: 900px) {
-    .frame { --band: 2.75rem; border-width: 2px; }
-    .hero-copy { padding: calc(var(--band) + var(--space-sm)) calc(var(--band) * 0.5 + var(--space-sm)); }
-    .hero h1 { white-space: normal; }
-    .hero-copy { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-    .hero-actions { justify-content: center; }
-    .hero-mark { width: 6.5rem; height: 6.5rem; }
+    .hero-inner {
+      grid-template-columns: 1fr;
+      padding-block: var(--space-lg);
+    }
+    .hero-mark {
+      width: 9rem;
+      height: 9rem;
+    }
     .flow {
       grid-template-columns: 1fr;
       gap: 0;
